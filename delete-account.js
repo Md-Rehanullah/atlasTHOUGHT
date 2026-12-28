@@ -59,9 +59,9 @@ function configureAppContent() {
   const isInabah = activeApp === "inabah";
   document.title = `${isInabah ? "Inabah" : "BRIDGE"} Account Deletion Request | atlasTHOUGHT`;
   intro.textContent = `Choose ${isInabah ? "Inabah" : "BRIDGE"}, then continue with the Google account you used in that app. Google handles sign-in; this page never asks for your Google password. We check that the account has completed setup in the selected app before accepting a request.`;
-  inAppText.innerHTML = isInabah
+  inAppText.textContent = isInabah
     ? "You can also use Inabah’s in-app account-deletion option, if available in your installed version."
-    : "If you can still sign in to BRIDGE, you can delete your account in the app from <strong>Profile, then Settings, then Delete my account</strong>.";
+    : "If you can still sign in to BRIDGE, you can delete your account in the app from Profile, then Settings, then Delete my account.";
   timingText.textContent = isInabah
     ? "This form records a request for review; it does not immediately delete your account."
     : "After support verifies an external request, we aim to complete it within 7 business days.";
@@ -73,7 +73,13 @@ function configureAppContent() {
   privacyLink.textContent = isInabah ? "Inabah Privacy Policy" : "BRIDGE Privacy Policy";
   supportLink.href = isInabah ? "mailto:support@atlasthought.dev" : "mailto:bridgesupport@atlasthought.dev";
   supportLink.textContent = isInabah ? "Inabah support" : "bridgesupport@atlasthought.dev";
-  successCopy.innerHTML = `Your verified ${isInabah ? "Inabah" : "BRIDGE"} account deletion request has been received. We may contact you at <strong id="deletion-success-email"></strong> if more information is needed.`;
+  const email = document.createElement("strong");
+  email.id = "deletion-success-email";
+  successCopy.replaceChildren(
+    `Your verified ${isInabah ? "Inabah" : "BRIDGE"} account deletion request has been received. We may contact you at `,
+    email,
+    " if more information is needed.",
+  );
   successFollowup.textContent = "This request is reviewed by the selected app's support team. It does not immediately delete the account. You can still use the in-app deletion option when available.";
 }
 
