@@ -6,7 +6,7 @@
   const notice = document.getElementById("notice");
   const title = document.getElementById("page-title");
   const openInApp = document.getElementById("open-in-app");
-  const installLink = document.getElementById("install-rafiq");
+  const installLink = document.getElementById("install-inabah");
   const playStoreUrl = "https://play.google.com/store/apps/details?id=com.atlasThought.Rafiq";
   installLink.href = playStoreUrl;
   const showNotice = (message) => { notice.textContent = message; notice.hidden = false; };
@@ -57,7 +57,7 @@
       payload = await readPayload();
     }
   }
-  catch { showNotice("This share link could not be read. Ask the sender to create a new link from Rafiq."); return; }
+  catch { showNotice("This share link could not be read. Ask the sender to create a new link from Inabah."); return; }
   const field = (key) => typeof payload[key] === "string" && payload[key].trim() ? payload[key].trim() : value(key);
   const appParams = new URLSearchParams();
   if (shareType === "hadith" && field("reference")) appParams.set("ref", field("reference"));
@@ -66,7 +66,7 @@
     if (field("ayah")) appParams.set("ayah", field("ayah"));
   }
   if (shareType === "dua" && field("title")) appParams.set("title", field("title"));
-  openInApp.href = "rafiq:///share/" + shareType + (appParams.size ? "?" + appParams.toString() : "");
+  openInApp.href = "inabah:///share/" + shareType + (appParams.size ? "?" + appParams.toString() : "");
   const addBlock = (label, text, className, direction) => {
     if (!text) return;
     const section = document.createElement("section");
@@ -81,26 +81,26 @@
   if (type === "quran") {
     const surah = Number(field("surah")), ayah = Number(field("ayah")), page = Number(field("page"));
     if (!Number.isInteger(surah) || surah < 1 || surah > 114 || !Number.isInteger(ayah) || ayah < 1 || ayah > 286) {
-      showNotice("This share link is incomplete or invalid. Ask the sender to create a new link from Rafiq."); return;
+      showNotice("This share link is incomplete or invalid. Ask the sender to create a new link from Inabah."); return;
     }
     title.textContent = "A Quran verse to read and reflect on";
     reference.textContent = (field("name") || ("Surah " + surah)) + " · " + surah + ":" + ayah + (Number.isInteger(page) && page >= 1 && page <= 604 ? " · Page " + page : "");
     reference.hidden = false;
     addBlock("Arabic", field("arabic"), "arabic", "rtl");
     addBlock("Translation · Sahih International", field("translation"), "translation", "ltr");
-    if (!field("arabic") && !field("translation")) showNotice("This is an older link that contains the verse reference only. Ask the sender to share it again using the latest version of Rafiq.");
+    if (!field("arabic") && !field("translation")) showNotice("This is an older link that contains the verse reference only. Ask the sender to share it again using the latest version of Inabah.");
   } else if (type === "hadith") {
     const arabic = field("arabic"), translation = field("translation");
-    if (!arabic && !translation) { showNotice("This is an older Hadith link that does not contain the text. Ask the sender to share it again using the latest version of Rafiq."); return; }
-    title.textContent = "A Hadith shared from Rafiq";
+    if (!arabic && !translation) { showNotice("This is an older Hadith link that does not contain the text. Ask the sender to share it again using the latest version of Inabah."); return; }
+    title.textContent = "A Hadith shared from Inabah";
     reference.textContent = [field("reference") || value("ref"), field("grade"), field("gradedBy")].filter(Boolean).join(" · "); reference.hidden = !reference.textContent;
     if (field("narrator")) addBlock("Narrated by", field("narrator"), "", "ltr");
     addBlock("Arabic", arabic, "arabic", "rtl"); addBlock("Translation", translation, "translation", "ltr");
   } else if (type === "dua") {
     const arabic = field("arabic"), translation = field("translation");
-    if (!arabic && !translation) { showNotice("This is an older Dua link that does not contain the text. Ask the sender to share it again using the latest version of Rafiq."); return; }
-    title.textContent = field("title") || "A Dua shared from Rafiq";
+    if (!arabic && !translation) { showNotice("This is an older Dua link that does not contain the text. Ask the sender to share it again using the latest version of Inabah."); return; }
+    title.textContent = field("title") || "A Dua shared from Inabah";
     addBlock("Arabic", arabic, "arabic", "rtl"); addBlock("Transliteration", field("transliteration"), "", "ltr"); addBlock("Translation", translation, "translation", "ltr");
     if (field("reference")) { reference.textContent = field("reference"); reference.hidden = false; }
-  } else { showNotice("Open a complete Quran, Hadith, or Dua link shared from the Rafiq app."); }
+  } else { showNotice("Open a complete Quran, Hadith, or Dua link shared from the Inabah app."); }
 })());

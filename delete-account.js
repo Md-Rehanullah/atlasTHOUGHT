@@ -1,8 +1,8 @@
 import { createClient } from "./assets/supabase-client.js";
 import {
-  RAFIQ_SUPABASE_URL,
-  RAFIQ_SUPABASE_PUBLISHABLE_KEY,
-} from "./assets/rafiq-supabase-config.js";
+  INABAH_SUPABASE_URL,
+  INABAH_SUPABASE_PUBLISHABLE_KEY,
+} from "./assets/inabah-supabase-config.js";
 
 const BRIDGE_URL = "https://ohvtqsjyvfctjapqpbtf.supabase.co";
 const BRIDGE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9odnRxc2p5dmZjdGphcHFwYnRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg3MjI0MzMsImV4cCI6MjA3NDI5ODQzM30.eFZ2PzJP_DUJ9v1bwByJeIpAeafsTOYcRPjU2w1g4Ic";
@@ -12,7 +12,7 @@ const clients = {
   bridge: createClient(BRIDGE_URL, BRIDGE_PUBLISHABLE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true },
   }),
-  rafiq: createClient(RAFIQ_SUPABASE_URL, RAFIQ_SUPABASE_PUBLISHABLE_KEY, {
+  inabah: createClient(INABAH_SUPABASE_URL, INABAH_SUPABASE_PUBLISHABLE_KEY, {
     auth: { persistSession: true, autoRefreshToken: true },
   }),
 };
@@ -46,7 +46,7 @@ let submitted = false;
 let checkSequence = 0;
 
 const getClient = () => clients[activeApp];
-const appName = () => activeApp === "rafiq" ? "Rafiq" : "BRIDGE";
+const appName = () => activeApp === "inabah" ? "Inabah" : "BRIDGE";
 const isVerifiedGoogleAccount = (user) => Boolean(
   user?.email
   && user.email_confirmed_at
@@ -56,24 +56,24 @@ const isVerifiedGoogleAccount = (user) => Boolean(
 const isEligible = () => isVerifiedGoogleAccount(currentUser) && accountCheck === "found";
 
 function configureAppContent() {
-  const isRafiq = activeApp === "rafiq";
-  document.title = `${isRafiq ? "Rafiq" : "BRIDGE"} Account Deletion Request | atlasTHOUGHT`;
-  intro.textContent = `Choose ${isRafiq ? "Rafiq" : "BRIDGE"}, then continue with the Google account you used in that app. Google handles sign-in; this page never asks for your Google password. We check that the account has completed setup in the selected app before accepting a request.`;
-  inAppText.innerHTML = isRafiq
-    ? "You can also use Rafiq’s in-app account-deletion option, if available in your installed version."
+  const isInabah = activeApp === "inabah";
+  document.title = `${isInabah ? "Inabah" : "BRIDGE"} Account Deletion Request | atlasTHOUGHT`;
+  intro.textContent = `Choose ${isInabah ? "Inabah" : "BRIDGE"}, then continue with the Google account you used in that app. Google handles sign-in; this page never asks for your Google password. We check that the account has completed setup in the selected app before accepting a request.`;
+  inAppText.innerHTML = isInabah
+    ? "You can also use Inabah’s in-app account-deletion option, if available in your installed version."
     : "If you can still sign in to BRIDGE, you can delete your account in the app from <strong>Profile, then Settings, then Delete my account</strong>.";
-  timingText.textContent = isRafiq
+  timingText.textContent = isInabah
     ? "This form records a request for review; it does not immediately delete your account."
     : "After support verifies an external request, we aim to complete it within 7 business days.";
-  dataText.textContent = isRafiq
-    ? "Rafiq account deletion removes the account and its cloud-synced profile, preferences, and saved items. Limited records may be retained where required for safety, security, fraud prevention, or legal reasons."
+  dataText.textContent = isInabah
+    ? "Inabah account deletion removes the account and its cloud-synced profile, preferences, and saved items. Limited records may be retained where required for safety, security, fraud prevention, or legal reasons."
     : "Account deletion removes associated profile data, posts, comments, interactions, and account media, except limited records that may need to be kept for safety, security, fraud prevention, or legal reasons.";
-  verifiedLabel.textContent = `Verified ${isRafiq ? "Rafiq" : "BRIDGE"} Google account`;
-  privacyLink.href = isRafiq ? "rafiq-privacy.html" : "privacy.html";
-  privacyLink.textContent = isRafiq ? "Rafiq Privacy Policy" : "BRIDGE Privacy Policy";
-  supportLink.href = isRafiq ? "mailto:rafiqsupport@atlasthought.dev" : "mailto:bridgesupport@atlasthought.dev";
-  supportLink.textContent = isRafiq ? "rafiqsupport@atlasthought.dev" : "bridgesupport@atlasthought.dev";
-  successCopy.innerHTML = `Your verified ${isRafiq ? "Rafiq" : "BRIDGE"} account deletion request has been received. We may contact you at <strong id="deletion-success-email"></strong> if more information is needed.`;
+  verifiedLabel.textContent = `Verified ${isInabah ? "Inabah" : "BRIDGE"} Google account`;
+  privacyLink.href = isInabah ? "inabah-privacy.html" : "privacy.html";
+  privacyLink.textContent = isInabah ? "Inabah Privacy Policy" : "BRIDGE Privacy Policy";
+  supportLink.href = isInabah ? "mailto:support@atlasthought.dev" : "mailto:bridgesupport@atlasthought.dev";
+  supportLink.textContent = isInabah ? "Inabah support" : "bridgesupport@atlasthought.dev";
+  successCopy.innerHTML = `Your verified ${isInabah ? "Inabah" : "BRIDGE"} account deletion request has been received. We may contact you at <strong id="deletion-success-email"></strong> if more information is needed.`;
   successFollowup.textContent = "This request is reviewed by the selected app's support team. It does not immediately delete the account. You can still use the in-app deletion option when available.";
 }
 
@@ -177,7 +177,7 @@ signInButton.addEventListener("click", async () => {
   signInButton.disabled = true;
   signInButton.textContent = "Opening Google sign-in...";
   try {
-    const redirectTo = activeApp === "rafiq" ? `${redirectBase}?app=rafiq` : redirectBase;
+    const redirectTo = activeApp === "inabah" ? `${redirectBase}?app=inabah` : redirectBase;
     const { error } = await getClient().auth.signInWithOAuth({
       provider: "google",
       options: {
@@ -272,10 +272,13 @@ appSelect.addEventListener("change", async () => {
 const requestedApp = new URLSearchParams(window.location.search).get("app");
 let rememberedApp = null;
 try { rememberedApp = sessionStorage.getItem("atlasthought-deletion-app"); } catch { /* The query parameter remains available. */ }
-const initialApp = requestedApp === "rafiq" || requestedApp === "bridge"
-  ? requestedApp
-  : rememberedApp;
-if (initialApp === "rafiq" || initialApp === "bridge") appSelect.value = initialApp;
+const normalizeApp = (app) => app === "rafiq" ? "inabah" : app;
+const normalizedRequestedApp = normalizeApp(requestedApp);
+const normalizedRememberedApp = normalizeApp(rememberedApp);
+const initialApp = normalizedRequestedApp === "inabah" || normalizedRequestedApp === "bridge"
+  ? normalizedRequestedApp
+  : normalizedRememberedApp;
+if (initialApp === "inabah" || initialApp === "bridge") appSelect.value = initialApp;
 activeApp = appSelect.value;
 try { sessionStorage.setItem("atlasthought-deletion-app", activeApp); } catch { /* Selection can still be read from the URL. */ }
 configureAppContent();
